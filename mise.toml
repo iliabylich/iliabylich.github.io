@@ -6,7 +6,7 @@ hugo-extended = "latest"
 node = "26"
 
 [tasks.install]
-run = "npm ci"
+run = "npm install"
 
 [tasks.dev]
 depends = ["install"]
