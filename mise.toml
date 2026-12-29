@@ -1,5 +1,12 @@
+[settings]
+experimental = true
+
 [task_config]
 shell = "bash -c"
+includes = [
+    "git::https://github.com/iliabylich/mise-config.git//npm.toml?ref=master",
+    "git::https://github.com/iliabylich/mise-config.git//gh-actions.toml?ref=master",
+]
 
 [tools]
 hugo-extended = "latest"
@@ -20,4 +27,4 @@ run = "hugo --minify"
 run = "rm -rf public .hugo_build.lock hugo_stats.json .npm-cache node_modules"
 
 [tasks.outdated]
-run = "npm outdated"
+depends = ["npm:outdated", "gh-action:outdated"]
