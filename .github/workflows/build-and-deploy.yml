@@ -4,13 +4,24 @@ on:
   push:
     branches: [ master ]
 
+permissions: {}
+
+concurrency:
+  group: build-and-deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     name: build and deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
+        with:
+          cache: false
 
       - run: mise dist
 
